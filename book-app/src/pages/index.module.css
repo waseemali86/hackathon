@@ -1,0 +1,316 @@
+/**
+ * Landing Page Styles - Modern Physical AI & Humanoid Robotics Book
+ */
+
+/* ============================================
+   GLOBAL VARIABLES & UTILITIES
+   ============================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  background: linear-gradient(120deg, #111f2d 0%, #111a2b 50%, #417756 100%);
+  padding: 100px 24px 140px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 20%, rgba(0, 200, 150, 0.08), transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(0, 150, 255, 0.08), transparent 50%);
+  animation: floatBubbles 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatBubbles {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(40px, 30px) rotate(180deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #00c896 0%, #00a6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 5s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.heroSubtitle {
+  font-size: 1.3rem;
+  color: #cfd8dc;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 1.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.heroButtons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  animation: fadeInUp 1.5s ease 0.3s forwards;
+  opacity: 0;
+}
+
+.heroHint {
+  font-size: 0.95rem;
+  color: #7a8899;
+  margin-top: 20px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #00c896 0%, #00a6ff 100%);
+  color: #000000;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 200, 150, 0.3);
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 200, 150, 0.5);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.secondaryButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(0, 200, 150, 0.4);
+}
+
+.outlineButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 36px;
+  background: transparent;
+  color: #00c896;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 2px solid #00c896;
+  transition: all 0.3s ease;
+}
+
+.outlineButton:hover {
+  background: rgba(0, 200, 150, 0.1);
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section {
+  padding: 100px 24px;
+  background: #1e1f23;
+}
+
+.sectionAlt {
+  background: #16171a;
+}
+
+.sectionTitle {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sectionSubtitle {
+  font-size: 1.15rem;
+  color: #b0bec5;
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   CARDS & GRIDS
+   ============================================ */
+.partsGrid, .featuresGrid, .audienceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.partCard, .audienceCard {
+  background: linear-gradient(145deg, #252830 0%, #1e2028 100%);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid #33363f;
+  transition: all 0.3s ease;
+}
+
+.partCard:hover, .audienceCard:hover, .featureCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 35px rgba(0, 200, 150, 0.2);
+  border-color: #00c896;
+}
+
+.featureCard {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.featureCard:hover {
+  background: rgba(0,200,150,0.05);
+  border-color: #00c896;
+}
+
+.partTitle, .featureTitle, .audienceTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.partDescription, .featureDescription, .audienceDescription {
+  font-size: 0.95rem;
+  color: #b0bec5;
+  line-height: 1.6;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.ctaSection {
+  padding: 100px 24px;
+  background: linear-gradient(120deg, #111f2d 0%, #111a2b 50%, #417756 100%);
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.ctaSubtitle {
+  font-size: 1.15rem;
+  color: #b0bec5;
+  margin-bottom: 36px;
+}
+
+.ctaButtons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footerLinks {
+  padding: 60px 24px;
+  background: #0b0d12;
+  border-top: 1px solid #1c1e25;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footerColumn h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.footerColumn a {
+  color: #b0bec5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.footerColumn a:hover {
+  color: #00c896;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media screen and (max-width: 768px) {
+  .heroTitle { font-size: 3rem; }
+  .heroSubtitle { font-size: 1.15rem; }
+  .sectionTitle { font-size: 2.25rem; }
+  .ctaTitle { font-size: 2rem; }
+  .partsGrid, .featuresGrid, .audienceGrid { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 480px) {
+  .heroTitle { font-size: 2.2rem; }
+  .sectionTitle { font-size: 1.9rem; }
+  .partCard, .featureCard, .audienceCard { padding: 20px; }
+}
